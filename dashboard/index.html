@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-Token Radar — implied value board</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="dot"></span>
+    <div>
+      <h1>Pre-Token Radar</h1>
+      <p id="subtitle" class="sub"></p>
+    </div>
+  </div>
+  <div class="meta" id="meta"></div>
+</header>
+
+<section class="kpis" id="kpis"></section>
+
+<section class="controls">
+  <input id="q" type="search" placeholder="Filter by protocol, category or chain" autocomplete="off">
+  <select id="cat"><option value="">All categories</option></select>
+  <label class="switch"><input id="watch" type="checkbox"> Watchlist only</label>
+  <select id="sort">
+    <option value="rank">Sort: implied value</option>
+    <option value="tvl">Sort: TVL</option>
+    <option value="growth">Sort: 7d growth</option>
+    <option value="age">Sort: youngest first</option>
+  </select>
+  <span id="count" class="count"></span>
+</section>
+
+<main class="layout">
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th class="num">#</th><th>Protocol</th><th>Category</th>
+          <th class="num">TVL</th><th class="num">7d</th><th class="num">Age</th>
+          <th class="num">Implied value</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <aside id="detail" class="detail">
+    <p class="empty">Select a protocol to see the value breakdown and its farm plan.</p>
+  </aside>
+</main>
+
+<footer class="foot">
+  <span id="foot-model"></span>
+  <span>Snapshot <span id="foot-date"></span> · source <span id="foot-src"></span></span>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
